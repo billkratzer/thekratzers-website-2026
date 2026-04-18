@@ -1,0 +1,8 @@
+{
+  "name": "claude-website",
+  "version": "1.0.0",
+  "description": "Bill Kratzer's personal website",
+  "scripts": {
+    "start": "npx serve . --listen 3000"
+  }
+}
