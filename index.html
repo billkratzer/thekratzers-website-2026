@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bill Kratzer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#4f46e5',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html { font-family: 'Inter', system-ui, sans-serif; }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 0; height: 2px;
+      background: #4f46e5;
+      transition: width 0.2s;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after { width: 100%; }
+    .nav-link.active { color: #4f46e5; }
+
+    .card {
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .lego-tab {
+      padding: 0.4rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 2px solid #fde68a;
+      color: #92400e;
+      background: white;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .lego-tab:hover { background: #fef9c3; }
+    .lego-tab.active { background: #ca8a04; color: white; border-color: #ca8a04; }
+
+    .lego-thumb {
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 2px solid #fde68a;
+      background: white;
+    }
+    .lego-thumb:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.12); }
+    .lego-thumb img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+    .lego-thumb .thumb-caption {
+      padding: 0.5rem 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #374151;
+      text-align: center;
+      background: white;
+    }
+
+    .section-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+    }
+
+    /* Hero gradient overlay */
+    .hero-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    }
+
+    /* Subtle dot grid pattern */
+    .dot-grid {
+      background-image: radial-gradient(circle, rgba(99,102,241,0.15) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+  <!-- ─── Navigation ─────────────────────────────────────────── -->
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur border-b border-gray-100 transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="#hero" class="font-bold text-lg text-gray-900">
+          <span class="">Bill Kratzer</span>
+        </a>
+
+        <!-- Desktop links -->
+        <div class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-600">
+          <a href="#about"            class="nav-link">About</a>
+          <a href="#work"             class="nav-link">Work</a>
+          <a href="#projects"         class="nav-link">Projects</a>
+          <a href="#lego"             class="nav-link">LEGO</a>
+          <a href="#animal-crossing"  class="nav-link">Animal Crossing</a>
+          <a href="#pokopia"          class="nav-link">Pokopia</a>
+        </div>
+
+        <!-- Mobile menu toggle -->
+        <button id="menu-btn" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100" aria-label="Toggle menu">
+          <svg id="icon-open"  class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white">
+      <div class="px-4 py-3 flex flex-col gap-3 text-sm font-medium text-gray-700">
+        <a href="#about"            class="py-1 mobile-link">About</a>
+        <a href="#work"             class="py-1 mobile-link">Work</a>
+        <a href="#projects"         class="py-1 mobile-link">Projects</a>
+        <a href="#lego"             class="py-1 mobile-link">LEGO</a>
+        <a href="#animal-crossing"  class="py-1 mobile-link">Animal Crossing</a>
+        <a href="#pokopia"          class="py-1 mobile-link">Pokopia</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── Hero ──────────────────────────────────────────────── -->
+  <section id="hero" class="hero-bg dot-grid min-h-screen flex items-center justify-center text-white px-6">
+    <div class="text-center max-w-3xl mx-auto">
+      <!-- Avatar placeholder -->
+      <div class="w-28 h-28 rounded-full bg-indigo-600/30 border-2 border-indigo-400/50 flex items-center justify-center mx-auto mb-8 text-4xl font-bold text-indigo-300">
+        BK
+      </div>
+
+      <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-4">
+        Bill <span class="text-blue-300">Kratzer</span>
+      </h1>
+      <p class="text-xl sm:text-2xl text-slate-300 font-light mb-3">
+        Lego Geek. Coffee Lover. Computer Nerd.
+      </p>
+      <p class="text-slate-400 max-w-xl mx-auto mb-10 leading-relaxed">
+        25 years in software engineering, a lifelong love of computers and games,
+        and a serious Pokopia habit. Welcome to my corner of the internet.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-4 mx-auto">
+        <a href="#about" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 rounded-xl font-semibold transition-colors shadow-lg shadow-indigo-900/40">
+          Learn More
+        </a>
+        <a href="#work" class="px-6 py-3 bg-slate-600 hover:bg-slate-500 text-white rounded-xl font-semibold transition-colors border border-slate-500">
+          View My Work
+        </a>
+      </div>
+
+      <!-- Scroll hint -->
+      <div class="mt-20 animate-bounce text-slate-500">
+        <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── About ─────────────────────────────────────────────── -->
+  <section id="about" class="py-24 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+
+        <!-- Text -->
+        <div>
+          <span class="section-badge bg-indigo-100 text-indigo-700 mb-4">About Me</span>
+          <h2 class="text-4xl font-bold text-gray-900 mb-6 leading-tight">
+            Hi, I'm Bill.
+          </h2>
+          <div class="space-y-4 text-gray-600 leading-relaxed">
+            <p>
+              I'm a proud husband, father, and lifelong computer enthusiast. Computers have been a passion of mine for as long as I can remember — from tinkering with hardware to building software, there's nothing quite like the feeling of making a machine do something new.
+            </p>
+            <p>
+              I've spent 25 years working in software engineering, and I still love it just as much as day one. Whether it's architecting systems, solving gnarly bugs, or mentoring the next generation of engineers, the craft keeps me energized.
+            </p>
+            <p>
+              Outside the office you'll find me with a hot cup of coffee, watching a great film, cheering on the <strong class="text-blue-700">Penn State Nittany Lions</strong> on game day, or deep in a LEGO build, an Animal Crossing island, or my latest Pokopia obsession. Life is good.
+            </p>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium">Husband & Father</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium">Software Engineer</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium">LEGO Builder</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium">Gamer</span>
+            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">🦁 Penn State Fan</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium">☕ Coffee Lover</span>
+          </div>
+        </div>
+
+        <!-- Stats / highlights -->
+        <div class="grid grid-cols-2 gap-5">
+          <div class="card bg-indigo-50 rounded-2xl p-6 border border-indigo-100">
+            <div class="text-3xl font-bold text-indigo-600 mb-1">25+</div>
+            <div class="text-sm text-gray-600 font-medium">Years in Tech</div>
+          </div>
+          <div class="card bg-yellow-50 rounded-2xl p-6 border border-yellow-100">
+            <div class="text-3xl font-bold text-yellow-600 mb-1">50+</div>
+            <div class="text-sm text-gray-600 font-medium">LEGO Sets Built</div>
+          </div>
+          <div class="card bg-blue-50 rounded-2xl p-6 border border-blue-100">
+            <div class="text-3xl font-bold text-blue-700 mb-1">PSU</div>
+            <div class="text-sm text-gray-600 font-medium">Nittany Lions Fan</div>
+          </div>
+          <div class="card bg-purple-50 rounded-2xl p-6 border border-purple-100">
+            <div class="text-3xl font-bold text-purple-600 mb-1">210h</div>
+            <div class="text-sm text-gray-600 font-medium">Pokopia Played</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Work ──────────────────────────────────────────────── -->
+  <section id="work" class="py-24 px-6 bg-gray-50">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="mb-14 text-center">
+        <span class="section-badge bg-indigo-100 text-indigo-700 mb-4">Professional</span>
+        <h2 class="text-4xl font-bold text-gray-900 mt-3">Work & Experience</h2>
+        <p class="text-gray-500 mt-3 max-w-xl mx-auto">
+          A snapshot of my professional journey, roles, and the companies I've had the pleasure of working with.
+        </p>
+      </div>
+
+      <!-- Timeline -->
+      <div class="relative max-w-3xl mx-auto">
+        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-indigo-100 -translate-x-1/2"></div>
+
+        <!-- Versatile Credit -->
+        <div class="relative flex md:justify-end mb-10 md:pr-10">
+          <div class="card bg-white rounded-2xl border border-gray-100 shadow-sm p-6 w-full md:w-[calc(50%-1.5rem)] ml-12 md:ml-0">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <h3 class="font-bold text-gray-900">VP of Engineering</h3>
+                <a href="https://versatilecredit.com" target="_blank" rel="noopener" class="text-indigo-600 text-sm font-medium hover:underline">Versatile Credit</a>
+              </div>
+              <span class="text-xs text-gray-400 whitespace-nowrap ml-3">2019 – Present</span>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              Leading software engineering, data &amp; analytics, and innovation at a company reimagining consumer financing technology. Responsible for engineering strategy, team growth, and delivering the platform that powers modern point-of-sale financing.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">Engineering Leadership</span>
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">Data &amp; Analytics</span>
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">FinTech</span>
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">Innovation</span>
+            </div>
+          </div>
+          <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-indigo-600 rounded-full border-2 border-white -translate-x-1/2 top-6 shadow-sm"></div>
+        </div>
+
+        <!-- BioHitech America -->
+        <div class="relative flex md:justify-start mb-10 md:pl-10">
+          <div class="card bg-white rounded-2xl border border-gray-100 shadow-sm p-6 w-full md:w-[calc(50%-1.5rem)] ml-12 md:ml-0">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <h3 class="font-bold text-gray-900">Chief Technology Officer</h3>
+                <p class="text-indigo-600 text-sm font-medium">BioHitech America</p>
+              </div>
+              <span class="text-xs text-gray-400 whitespace-nowrap ml-3">2013 – 2019</span>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              Led technology and innovation for a startup fusing IoT with mechanical-biological technology to eliminate food waste in an environmentally friendly way. Helped launch the company and guided it through a successful NASDAQ IPO.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">IoT</span>
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">Startup</span>
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">NASDAQ IPO</span>
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">CleanTech</span>
+            </div>
+          </div>
+          <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-indigo-600 rounded-full border-2 border-white -translate-x-1/2 top-6 shadow-sm"></div>
+        </div>
+
+        <!-- Versatile Systems -->
+        <div class="relative flex md:justify-end mb-10 md:pr-10">
+          <div class="card bg-white rounded-2xl border border-gray-100 shadow-sm p-6 w-full md:w-[calc(50%-1.5rem)] ml-12 md:ml-0">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <h3 class="font-bold text-gray-900">Software Architect</h3>
+                <p class="text-indigo-600 text-sm font-medium">Versatile Systems <span class="text-gray-400 font-normal">(now Versatile Credit)</span></p>
+              </div>
+              <span class="text-xs text-gray-400 whitespace-nowrap ml-3">2001 – 2013</span>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              Built the world's first self-service consumer financing kiosk — a foundational product that set the company on the path to becoming Versatile Credit. Twelve years of deep technical ownership over a platform that redefined point-of-sale financing.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">Software Architecture</span>
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">Kiosk / Self-Service</span>
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">FinTech</span>
+            </div>
+          </div>
+          <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-indigo-600 rounded-full border-2 border-white -translate-x-1/2 top-6 shadow-sm"></div>
+        </div>
+
+        <!-- EveryBook -->
+        <div class="relative flex md:justify-start mb-10 md:pl-10">
+          <div class="card bg-white rounded-2xl border border-gray-100 shadow-sm p-6 w-full md:w-[calc(50%-1.5rem)] ml-12 md:ml-0">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <h3 class="font-bold text-gray-900">Software Developer</h3>
+                <p class="text-indigo-600 text-sm font-medium">EveryBook</p>
+              </div>
+              <span class="text-xs text-gray-400 whitespace-nowrap ml-3">1999 – 2001</span>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              Worked at an early-stage startup building one of the first Linux-based electronic book readers — years ahead of its time. Built PDF reading software on a custom Linux platform, helping pioneer a category that the world wasn't quite ready for yet.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">Linux</span>
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">PDF / Rendering</span>
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">Embedded Systems</span>
+            </div>
+          </div>
+          <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-indigo-500 rounded-full border-2 border-white -translate-x-1/2 top-6 shadow-sm"></div>
+        </div>
+
+        <!-- AMP Incorporated -->
+        <div class="relative flex md:justify-end md:pr-10">
+          <div class="card bg-white rounded-2xl border border-gray-100 shadow-sm p-6 w-full md:w-[calc(50%-1.5rem)] ml-12 md:ml-0">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <h3 class="font-bold text-gray-900">Software Engineer</h3>
+                <p class="text-indigo-600 text-sm font-medium">AMP Incorporated</p>
+              </div>
+              <span class="text-xs text-gray-400 whitespace-nowrap ml-3">1995 – 1999</span>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              First role out of college. Specialized in building software to manage distribution planning and forecasting for one of the world's largest electronics connector manufacturers — a formative experience in enterprise software and supply chain systems.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">Distribution Planning</span>
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">Forecasting</span>
+              <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs font-medium">Enterprise Software</span>
+            </div>
+          </div>
+          <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-indigo-400 rounded-full border-2 border-white -translate-x-1/2 top-6 shadow-sm"></div>
+        </div>
+
+      </div>
+
+      <!-- Skills -->
+      <div class="mt-20">
+        <h3 class="text-center text-xl font-bold text-gray-800 mb-8">Technical Skills</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 max-w-4xl mx-auto">
+          <div class="card bg-white rounded-xl p-5 text-center border border-gray-100 shadow-sm">
+            <div class="text-2xl mb-2">☕</div>
+            <div class="text-sm font-semibold text-gray-800">Java / Kotlin</div>
+            <div class="text-xs text-gray-400 mt-1">JVM Ecosystem</div>
+          </div>
+          <div class="card bg-white rounded-xl p-5 text-center border border-gray-100 shadow-sm">
+            <div class="text-2xl mb-2">📊</div>
+            <div class="text-sm font-semibold text-gray-800">Data Analytics</div>
+            <div class="text-xs text-gray-400 mt-1">Insights at Scale</div>
+          </div>
+          <div class="card bg-white rounded-xl p-5 text-center border border-gray-100 shadow-sm">
+            <div class="text-2xl mb-2">🏗️</div>
+            <div class="text-sm font-semibold text-gray-800">Large-Scale Systems</div>
+            <div class="text-xs text-gray-400 mt-1">Architecture & Reliability</div>
+          </div>
+          <div class="card bg-white rounded-xl p-5 text-center border border-gray-100 shadow-sm">
+            <div class="text-2xl mb-2">🌐</div>
+            <div class="text-sm font-semibold text-gray-800">Modern Web</div>
+            <div class="text-xs text-gray-400 mt-1">Full-Stack Technology</div>
+          </div>
+          <div class="card bg-white rounded-xl p-5 text-center border border-gray-100 shadow-sm">
+            <div class="text-2xl mb-2">🧭</div>
+            <div class="text-sm font-semibold text-gray-800">Eng. Leadership</div>
+            <div class="text-xs text-gray-400 mt-1">Teams & Strategy</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Personal Projects ──────────────────────────────────── -->
+  <section id="projects" class="py-24 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="mb-14 text-center">
+        <span class="section-badge bg-indigo-100 text-indigo-700 mb-4">Side Work</span>
+        <h2 class="text-4xl font-bold text-gray-900 mt-3">Personal Projects</h2>
+        <p class="text-gray-500 mt-3 max-w-xl mx-auto">
+          Things I've built on my own time — experiments, tools, and passion projects.
+        </p>
+      </div>
+
+      <!-- Phaser callout -->
+      <div class="flex items-center justify-center gap-3 mb-8 text-sm text-gray-500">
+        <span class="h-px w-16 bg-gray-200"></span>
+        <span>All games built with the <strong class="text-gray-700">Phaser</strong> game framework · playable in your browser</span>
+        <span class="h-px w-16 bg-gray-200"></span>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- ZAP! -->
+        <div class="card border border-gray-100 rounded-2xl overflow-hidden shadow-sm bg-white flex flex-col">
+          <div class="h-40 bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+            <span class="text-6xl font-extrabold text-white drop-shadow-lg tracking-tight">ZAP!</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-gray-900 text-lg">ZAP!</h3>
+              <span class="text-xs text-gray-400">2021</span>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4 flex-1">
+              A clone of the classic <em>Zoop!</em> puzzle game, built over a few weeks as a fun Phaser deep-dive. Match and clear colored pieces before the board fills up!
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-2 py-0.5 bg-yellow-50 text-yellow-700 rounded text-xs font-medium">Phaser</span>
+              <span class="px-2 py-0.5 bg-yellow-50 text-yellow-700 rounded text-xs font-medium">JavaScript</span>
+              <span class="px-2 py-0.5 bg-yellow-50 text-yellow-700 rounded text-xs font-medium">Puzzle Game</span>
+            </div>
+            <div class="flex gap-4 text-sm font-semibold border-t border-gray-50 pt-4">
+              <a href="http://zap.thekratzers.com/" target="_blank" rel="noopener"
+                class="flex items-center gap-1 text-orange-600 hover:text-orange-500 transition-colors">
+                ▶ Play Game
+              </a>
+              <a href="https://github.com/billkratzer/zap-game" target="_blank" rel="noopener"
+                class="flex items-center gap-1 text-gray-500 hover:text-gray-700 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                Source
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sudoku -->
+        <div class="card border border-gray-100 rounded-2xl overflow-hidden shadow-sm bg-white flex flex-col">
+          <div class="h-40 bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center">
+            <div class="grid grid-cols-3 gap-0.5 opacity-80">
+              <div class="w-8 h-8 bg-white/20 rounded flex items-center justify-center text-white font-bold text-sm">5</div>
+              <div class="w-8 h-8 bg-white/40 rounded flex items-center justify-center text-white font-bold text-sm">3</div>
+              <div class="w-8 h-8 bg-white/20 rounded flex items-center justify-center text-white font-bold text-sm">7</div>
+              <div class="w-8 h-8 bg-white/40 rounded flex items-center justify-center text-white font-bold text-sm">9</div>
+              <div class="w-8 h-8 bg-white/20 rounded flex items-center justify-center text-white font-bold text-sm">1</div>
+              <div class="w-8 h-8 bg-white/40 rounded flex items-center justify-center text-white font-bold text-sm">4</div>
+              <div class="w-8 h-8 bg-white/20 rounded flex items-center justify-center text-white font-bold text-sm">2</div>
+              <div class="w-8 h-8 bg-white/40 rounded flex items-center justify-center text-white font-bold text-sm">8</div>
+              <div class="w-8 h-8 bg-white/20 rounded flex items-center justify-center text-white font-bold text-sm">6</div>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-gray-900 text-lg">Sudoku</h3>
+              <span class="text-xs text-gray-400">Weekend Project</span>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4 flex-1">
+              A quick weekend build to sharpen JavaScript and web skills. A fully playable Sudoku game in the browser — clean, fast, and distraction-free.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-xs font-medium">JavaScript</span>
+              <span class="px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-xs font-medium">Web</span>
+              <span class="px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-xs font-medium">Puzzle Game</span>
+            </div>
+            <div class="flex gap-4 text-sm font-semibold border-t border-gray-50 pt-4">
+              <a href="http://sudoku.thekratzers.com/" target="_blank" rel="noopener"
+                class="flex items-center gap-1 text-indigo-600 hover:text-indigo-500 transition-colors">
+                ▶ Play Game
+              </a>
+              <a href="https://github.com/billkratzer/sudoku-web" target="_blank" rel="noopener"
+                class="flex items-center gap-1 text-gray-500 hover:text-gray-700 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                Source
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colors -->
+        <div class="card border border-gray-100 rounded-2xl overflow-hidden shadow-sm bg-white flex flex-col">
+          <div class="h-40 bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center gap-2">
+            <div class="w-10 h-10 rounded-lg bg-red-400 shadow-inner"></div>
+            <div class="w-10 h-10 rounded-lg bg-yellow-300 shadow-inner"></div>
+            <div class="w-10 h-10 rounded-lg bg-green-400 shadow-inner"></div>
+            <div class="w-10 h-10 rounded-lg bg-blue-400 shadow-inner"></div>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-gray-900 text-lg">Colors</h3>
+              <span class="text-xs text-gray-400">1991 → 2021</span>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4 flex-1">
+              A Phaser rewrite of a game I originally coded <em>in college in 1991</em> — brought back to life during a week-long beach vacation in North Carolina. The original DOS version still lives on the internet!
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-2 py-0.5 bg-rose-50 text-rose-700 rounded text-xs font-medium">Phaser</span>
+              <span class="px-2 py-0.5 bg-rose-50 text-rose-700 rounded text-xs font-medium">JavaScript</span>
+              <span class="px-2 py-0.5 bg-rose-50 text-rose-700 rounded text-xs font-medium">Since 1991</span>
+            </div>
+            <div class="flex flex-wrap gap-4 text-sm font-semibold border-t border-gray-50 pt-4">
+              <a href="http://colors.thekratzers.com/" target="_blank" rel="noopener"
+                class="flex items-center gap-1 text-rose-600 hover:text-rose-500 transition-colors">
+                ▶ Play Game
+              </a>
+              <a href="https://github.com/billkratzer/colors-game" target="_blank" rel="noopener"
+                class="flex items-center gap-1 text-gray-500 hover:text-gray-700 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                Source
+              </a>
+              <a href="https://arc.net/l/quote/rgmodqyb" target="_blank" rel="noopener"
+                class="flex items-center gap-1 text-gray-500 hover:text-gray-700 transition-colors">
+                📰 Original (1991)
+              </a>
+              <a href="https://archive.org/details/COLORS20" target="_blank" rel="noopener"
+                class="flex items-center gap-1 text-gray-500 hover:text-gray-700 transition-colors">
+                🕹️ Play DOS ver.
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── LEGO ───────────────────────────────────────────────── -->
+  <section id="lego" class="py-24 px-6 bg-yellow-50">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="mb-14 text-center">
+        <span class="section-badge bg-yellow-100 text-yellow-800 mb-4">Hobby</span>
+        <h2 class="text-4xl font-bold text-gray-900 mt-3">🧱 LEGO Builds</h2>
+        <p class="text-gray-500 mt-3 max-w-xl mx-auto">
+          A collection of custom LEGO builds — from a brick replica of my own home to a set of 8-bit arcade classics rendered entirely in LEGO. Click any image for a closer look.
+        </p>
+      </div>
+
+      <!-- Category tabs -->
+      <div class="flex flex-wrap justify-center gap-2 mb-8" id="lego-tabs">
+        <button class="lego-tab active" data-cat="home">🏠 My Home</button>
+        <button class="lego-tab" data-cat="pacman">👾 Pac-Man</button>
+        <button class="lego-tab" data-cat="galaga">🚀 Galaga</button>
+        <button class="lego-tab" data-cat="donkey_kong_jr">🦍 Donkey Kong Jr.</button>
+        <button class="lego-tab" data-cat="qbert">🟡 Q*bert</button>
+        <button class="lego-tab" data-cat="robotron">🤖 Robotron</button>
+      </div>
+
+      <!-- Category description -->
+      <p id="lego-desc" class="text-center text-sm text-gray-500 mb-6"></p>
+
+      <!-- Thumbnail grid -->
+      <div id="lego-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+
+      <!-- Lightbox -->
+      <div id="lego-lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4">
+        <button id="lego-lb-close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-colors" title="Close (Esc)">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <button id="lego-lb-prev" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-colors" title="Previous (←)">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="flex flex-col items-center gap-4 max-w-3xl w-full">
+          <img id="lego-lb-img" src="" alt="" class="max-h-[75vh] max-w-full rounded-xl shadow-2xl object-contain" />
+          <div class="text-center">
+            <p id="lego-lb-caption" class="text-white font-semibold text-lg"></p>
+            <p id="lego-lb-counter" class="text-white/50 text-sm mt-1"></p>
+          </div>
+        </div>
+        <button id="lego-lb-next" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-colors" title="Next (→)">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Animal Crossing ───────────────────────────────────── -->
+  <section id="animal-crossing" class="py-24 px-6 bg-green-50">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="mb-14 text-center">
+        <span class="section-badge bg-green-100 text-green-800 mb-4">Hobby</span>
+        <h2 class="text-4xl font-bold text-gray-900 mt-3">🏝️ Animal Crossing</h2>
+        <div class="text-gray-500 mt-3 max-w-2xl mx-auto space-y-3">
+          <p>Animal Crossing is great fun!</p>
+          <p>My family and I have put over 800 hours into the game, having a blast while building our virtual slice of paradise.</p>
+          <p class="font-medium text-green-700">
+            Come visit our island, <strong>Sea Crest</strong>
+            <span class="ml-1 inline-block bg-green-100 text-green-800 text-sm font-mono px-2 py-0.5 rounded-lg">DA-8072-6859-7067</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Island Tour Viewer -->
+      <div class="bg-white rounded-3xl border border-green-100 shadow-sm overflow-hidden">
+
+        <!-- Viewer header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-green-50">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📸</span>
+            <span class="font-semibold text-gray-800">Island Tour</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="ac-counter" class="text-sm text-gray-400 tabular-nums">— / 111</span>
+            <button id="ac-shuffle" title="Shuffle photos"
+              class="flex items-center gap-1.5 px-3 py-1.5 bg-green-50 hover:bg-green-100 text-green-700 text-xs font-semibold rounded-lg transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+              Shuffle
+            </button>
+          </div>
+        </div>
+
+        <!-- Image area -->
+        <div class="relative bg-gray-950 select-none" style="min-height:420px;">
+
+          <!-- Loading spinner -->
+          <div id="ac-loading" class="absolute inset-0 flex items-center justify-center">
+            <div class="w-10 h-10 border-4 border-green-500/30 border-t-green-500 rounded-full animate-spin"></div>
+          </div>
+
+          <!-- The photo -->
+          <img id="ac-image" src="" alt=""
+            class="w-full object-contain opacity-0 transition-opacity duration-300 cursor-pointer"
+            style="max-height:520px; min-height:420px;"
+            title="Click for next photo" />
+
+          <!-- Prev button -->
+          <button id="ac-prev"
+            class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center transition-colors backdrop-blur-sm"
+            title="Previous (← key)">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+
+          <!-- Next button -->
+          <button id="ac-next"
+            class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center transition-colors backdrop-blur-sm"
+            title="Next (→ key or click photo)">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Caption + hint -->
+        <div class="px-6 py-4 flex items-center justify-between gap-4 border-t border-green-50">
+          <p id="ac-caption" class="text-gray-700 font-medium text-sm italic flex-1">Loading island tour…</p>
+          <p class="text-xs text-gray-300 whitespace-nowrap hidden sm:block">Click photo or use ← → keys</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Pokopia ────────────────────────────────────────────── -->
+  <section id="pokopia" class="py-24 px-6 bg-purple-50">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="mb-14 text-center">
+        <span class="section-badge bg-purple-100 text-purple-800 mb-4">Nintendo Switch 2 · New Release</span>
+        <h2 class="text-4xl font-bold text-gray-900 mt-3">✨ Pokopia</h2>
+        <p class="text-gray-500 mt-3 max-w-2xl mx-auto">
+          Part Animal Crossing, part Minecraft, part Pokémon — Pokopia is the Nintendo Switch 2 launch title that's been impossible to put down since day one.
+          Build islands, craft gear, and catch 'em all in one gorgeous open world.
+        </p>
+      </div>
+
+      <!-- Stats grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mb-12">
+        <div class="card bg-white rounded-2xl border border-purple-100 shadow-sm p-6 text-center">
+          <div class="text-3xl font-extrabold text-purple-600 mb-1">210</div>
+          <div class="text-sm text-gray-500 font-medium">Hours Played</div>
+        </div>
+        <div class="card bg-white rounded-2xl border border-purple-100 shadow-sm p-6 text-center">
+          <div class="text-3xl font-extrabold text-purple-600 mb-1">5</div>
+          <div class="text-sm text-gray-500 font-medium">Level 10 Islands</div>
+        </div>
+        <div class="card bg-white rounded-2xl border border-purple-100 shadow-sm p-6 text-center">
+          <div class="text-3xl font-extrabold text-purple-600 mb-1">206</div>
+          <div class="text-sm text-gray-500 font-medium">Pokémon Found</div>
+        </div>
+        <div class="card bg-white rounded-2xl border border-purple-100 shadow-sm p-6 text-center">
+          <div class="text-3xl font-extrabold text-purple-600 mb-1">80%</div>
+          <div class="text-sm text-gray-500 font-medium">Items & Recipes</div>
+        </div>
+      </div>
+
+      <!-- Detail cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+
+        <div class="card bg-white rounded-2xl border border-purple-100 shadow-sm p-6">
+          <div class="text-3xl mb-3">🏝️</div>
+          <h3 class="font-bold text-gray-900 mb-2">Island Builder</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            All five of my islands have hit the max Level 10 rating — each one themed around a different biome and Pokémon type. Placeholder: describe your favorite island layout or theme.
+          </p>
+        </div>
+
+        <div class="card bg-white rounded-2xl border border-purple-100 shadow-sm p-6">
+          <div class="text-3xl mb-3">⚔️</div>
+          <h3 class="font-bold text-gray-900 mb-2">Pokémon Collector</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            206 Pokémon found and catalogued — edging toward a full Pokopédex. The Minecraft-style biome system means rare spawns depend on what you build, which makes hunting genuinely exciting.
+          </p>
+        </div>
+
+        <div class="card bg-white rounded-2xl border border-purple-100 shadow-sm p-6">
+          <div class="text-3xl mb-3">🔨</div>
+          <h3 class="font-bold text-gray-900 mb-2">Crafter & Explorer</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            80% of items and recipes unlocked in just six weeks. The crafting tree goes deep — there's always a new material to mine or a recipe to chase. Placeholder: favorite item or recipe you've unlocked.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Callout banner -->
+      <div class="bg-gradient-to-r from-purple-600 to-violet-600 rounded-2xl p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
+        <div>
+          <h3 class="text-xl font-bold mb-1">210 hours in 6 weeks — and counting.</h3>
+          <p class="text-purple-200 text-sm">
+            Pokopia launched in early 2026 and immediately became my most-played Switch 2 title. The blend of cozy island life, deep crafting, and Pokémon hunting is dangerously good.
+          </p>
+        </div>
+        <a href="#" class="flex-shrink-0 inline-block px-6 py-3 bg-white text-purple-700 font-semibold rounded-xl hover:bg-purple-50 transition-colors shadow whitespace-nowrap">
+          My Profile →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────── -->
+  <footer class="bg-gray-950 text-gray-400 py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+
+        <div>
+          <div class="font-bold text-white text-xl mb-1">
+            <span class="text-indigo-400">B</span>ill Kratzer
+          </div>
+          <p class="text-sm text-gray-500">Builder · Tinkerer · Explorer</p>
+        </div>
+
+        <!-- Nav links in footer -->
+        <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+          <a href="#about"            class="hover:text-white transition-colors">About</a>
+          <a href="#work"             class="hover:text-white transition-colors">Work</a>
+          <a href="#projects"         class="hover:text-white transition-colors">Projects</a>
+          <a href="#lego"             class="hover:text-white transition-colors">LEGO</a>
+          <a href="#animal-crossing"  class="hover:text-white transition-colors">Animal Crossing</a>
+          <a href="#pokopia"          class="hover:text-white transition-colors">Pokopia</a>
+        </nav>
+
+        <!-- Social links -->
+        <div class="flex gap-4">
+          <a href="https://www.linkedin.com/in/bill-kratzer-647978/" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-indigo-600 flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/billkratzer" target="_blank" rel="noopener" aria-label="GitHub" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-indigo-600 flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="https://hachyderm.io/@billkratzer" target="_blank" rel="noopener me" aria-label="Mastodon (@billkratzer@hachyderm.io)" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-indigo-600 flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 74 79">
+              <path d="M73.7 17.5c-1-7.1-7.5-12.6-15-13.7C56.9 3.4 50 3 43.2 3h-.1C36.3 3 29.4 3.4 27.6 3.8 20.4 4.8 13.6 9.8 12 17c-.8 4-.9 8.2-.7 12.3.3 6.1.4 12.2 1.1 18.2.5 3.7 1.3 7.4 2.6 10.9 2.3 6 8.5 11 14.7 13.1 6.6 2.2 13.7 2.6 20.5 1.3 1-.2 2-.5 3-.8 2.6-.8 5.6-2 7.5-4 .1-.1.1-.2.1-.3v-5.6c0-.2-.2-.3-.3-.2-3.9 1.8-8.1 2.7-12.3 2.7-7.2 0-9.1-3.4-9.7-5-.5-1.4-.7-2.8-.7-4.3 0-.2.2-.3.3-.3 4 1 8.1 1.5 12.3 1.5.9 0 1.9 0 2.8-.1 4.5-.1 9.3-.4 13.7-1.4.1 0 .2-.1.3-.1 6.8-1.4 13.2-5.8 13.9-15.7.1-.9.2-5.9.2-6.8.1-2.1.7-14.8-.6-19.7zm-12.6 20h-8v-18.9c0-4.1-1.7-6.2-5.1-6.2-3.8 0-5.7 2.4-5.7 7.3v10.5h-7.9V19.7c0-4.8-1.9-7.3-5.7-7.3-3.4 0-5.1 2.1-5.1 6.2V37.5h-8V18.1c0-4.1 1.1-7.3 3.2-9.8 2.2-2.5 5.1-3.7 8.7-3.7 4.2 0 7.3 1.6 9.4 4.8l2 3.4 2-3.4c2.1-3.2 5.2-4.8 9.4-4.8 3.6 0 6.5 1.3 8.7 3.7 2.1 2.5 3.2 5.7 3.2 9.8l-.1 19.4z"/>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="border-t border-gray-800 mt-10 pt-8 text-center text-xs text-gray-600">
+        © 2025 Bill Kratzer. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── JavaScript ─────────────────────────────────────────── -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn  = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen  = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !open);
+      iconClose.classList.toggle('hidden', open);
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            const active = link.getAttribute('href') === `#${entry.target.id}`;
+            link.classList.toggle('active', active);
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+
+    sections.forEach(s => observer.observe(s));
+
+    // Subtle navbar shadow on scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('shadow-md', window.scrollY > 10);
+    });
+
+    // ── LEGO Gallery ────────────────────────────────────────────
+    (function initLegoGallery() {
+      const CATEGORIES = {
+        home: {
+          label: 'My Home',
+          desc: 'A custom LEGO replica of my actual house — brick by brick.',
+          files: ['home'],
+        },
+        pacman: {
+          label: 'Pac-Man',
+          desc: '8-bit Pac-Man arcade art recreated in LEGO.',
+          files: ['apple','blinky','cherry','clyde','galaxian','inky','orange','pac_man','pinky','scared','strawberry'],
+        },
+        galaga: {
+          label: 'Galaga',
+          desc: '8-bit Galaga arcade art recreated in LEGO.',
+          files: ['alien1','alien2','alien3','alien4','alien5','alien6','player_ship'],
+        },
+        donkey_kong_jr: {
+          label: 'Donkey Kong Jr.',
+          desc: '8-bit Donkey Kong Jr. arcade art recreated in LEGO.',
+          files: ['blue_trap','donkey_kong','donkey_kong_jr','mario','purple_bird','red_trap'],
+        },
+        qbert: {
+          label: 'Q*bert',
+          desc: '8-bit Q*bert arcade art recreated in LEGO.',
+          files: ['qbert'],
+        },
+        robotron: {
+          label: 'Robotron',
+          desc: '8-bit Robotron arcade art recreated in LEGO.',
+          files: ['basic_enemy','brain','family1','family2','player','tank'],
+        },
+      };
+
+      function toCaption(name) {
+        return name.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      }
+
+      const grid      = document.getElementById('lego-grid');
+      const descEl    = document.getElementById('lego-desc');
+      const lightbox  = document.getElementById('lego-lightbox');
+      const lbImg     = document.getElementById('lego-lb-img');
+      const lbCaption = document.getElementById('lego-lb-caption');
+      const lbCounter = document.getElementById('lego-lb-counter');
+      const lbClose   = document.getElementById('lego-lb-close');
+      const lbPrev    = document.getElementById('lego-lb-prev');
+      const lbNext    = document.getElementById('lego-lb-next');
+
+      let currentCat = 'home';
+      let lbIndex    = 0;
+
+      function openLightbox(cat, idx) {
+        currentCat = cat;
+        lbIndex    = idx;
+        showLightboxImage();
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function showLightboxImage() {
+        const cat   = CATEGORIES[currentCat];
+        const file  = cat.files[lbIndex];
+        lbImg.src   = `images/lego/${currentCat}/${file}.png`;
+        lbImg.alt   = toCaption(file);
+        lbCaption.textContent = toCaption(file);
+        lbCounter.textContent = `${lbIndex + 1} / ${cat.files.length}`;
+      }
+
+      function renderCategory(catKey) {
+        const cat = CATEGORIES[catKey];
+        descEl.textContent = cat.desc;
+        grid.innerHTML = '';
+        cat.files.forEach((file, i) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'lego-thumb';
+          wrap.innerHTML = `
+            <img src="images/lego/${catKey}/${file}_thumb.png"
+                 alt="${toCaption(file)}"
+                 loading="lazy" />
+            <div class="thumb-caption">${toCaption(file)}</div>`;
+          wrap.addEventListener('click', () => openLightbox(catKey, i));
+          grid.appendChild(wrap);
+        });
+      }
+
+      // Tab switching
+      document.getElementById('lego-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('.lego-tab');
+        if (!btn) return;
+        document.querySelectorAll('.lego-tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        currentCat = btn.dataset.cat;
+        renderCategory(currentCat);
+      });
+
+      // Lightbox controls
+      lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+      lbPrev.addEventListener('click', () => {
+        lbIndex = (lbIndex - 1 + CATEGORIES[currentCat].files.length) % CATEGORIES[currentCat].files.length;
+        showLightboxImage();
+      });
+      lbNext.addEventListener('click', () => {
+        lbIndex = (lbIndex + 1) % CATEGORIES[currentCat].files.length;
+        showLightboxImage();
+      });
+      document.addEventListener('keydown', e => {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape')     closeLightbox();
+        if (e.key === 'ArrowLeft')  { lbPrev.click(); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { lbNext.click(); e.preventDefault(); }
+      });
+
+      // Init
+      renderCategory('home');
+    })();
+
+    // ── Animal Crossing Island Tour Viewer ──────────────────────
+    (async function initACViewer() {
+      const imgEl      = document.getElementById('ac-image');
+      const captionEl  = document.getElementById('ac-caption');
+      const counterEl  = document.getElementById('ac-counter');
+      const loadingEl  = document.getElementById('ac-loading');
+      const prevBtn    = document.getElementById('ac-prev');
+      const nextBtn    = document.getElementById('ac-next');
+      const shuffleBtn = document.getElementById('ac-shuffle');
+
+      let photos = [];
+      let idx    = 0;
+
+      function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function show(i) {
+        idx = (i + photos.length) % photos.length;
+        const photo = photos[idx];
+
+        imgEl.classList.remove('opacity-100');
+        imgEl.classList.add('opacity-0');
+        loadingEl.classList.remove('hidden');
+
+        const next = new Image();
+        next.onload = () => {
+          imgEl.src = next.src;
+          imgEl.alt = photo.caption;
+          loadingEl.classList.add('hidden');
+          imgEl.classList.remove('opacity-0');
+          imgEl.classList.add('opacity-100');
+          captionEl.textContent  = photo.caption;
+          counterEl.textContent  = `${idx + 1} / ${photos.length}`;
+        };
+        next.onerror = () => {
+          loadingEl.classList.add('hidden');
+          captionEl.textContent = photo.caption + ' (image not found)';
+          counterEl.textContent = `${idx + 1} / ${photos.length}`;
+        };
+        next.src = `images/ac/ac_${photo.index}.jpeg`;
+      }
+
+      try {
+        const res  = await fetch('data/ac.json');
+        photos     = shuffle(await res.json());
+        show(0);
+      } catch (e) {
+        captionEl.textContent = 'Could not load island tour photos.';
+        loadingEl.classList.add('hidden');
+        return;
+      }
+
+      prevBtn.addEventListener('click',    () => show(idx - 1));
+      nextBtn.addEventListener('click',    () => show(idx + 1));
+      imgEl.addEventListener('click',      () => show(idx + 1));
+      shuffleBtn.addEventListener('click', () => { photos = shuffle(photos); show(0); });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft')  { e.preventDefault(); show(idx - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+      });
+    })();
+  </script>
+
+</body>
+</html>
